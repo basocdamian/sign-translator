@@ -1,117 +1,64 @@
-# Traducător bidirecțional pentru limbajul semnelor
+# sign-translator
 
-Proiect de an la **Analiza și Proiectarea Algoritmilor**, Universitatea Tehnică a Moldovei.
+Proiectul nostru de an la APA (UTM, 2026). O aplicație care traduce din limbajul semnelor în text/voce și invers, doar cu camera web a laptopului.
 
-**Tema:** Sistem de traducere automată bidirecțională pentru persoane cu deficiențe de auz și vorbire
+Am făcut-o în echipă: Basoc Damian, Railean Laura (TI-252) și Goncear Cătălina (TI-254). Coordonator: Andrievschi-Bagrin Veronica.
 
-**Autori:** Basoc Damian (TI-252), Railean Laura (TI-252), Goncear Cătălina (TI-254)
-**Coordonator:** Andrievschi-Bagrin Veronica, asist. univ.
+## Ce face
 
-Aplicația traduce în ambele sensuri, pe un laptop obișnuit, doar cu o cameră web:
+Are două moduri:
 
-- **„Eu fac semne”**: semnele făcute în fața camerei devin text și voce;
-- **„Eu vorbesc sau scriu”**: textul scris sau vorbit devine semne, arătate de un avatar 3D.
+**Eu fac semne** – faci semne în fața camerei și ele apar ca text, iar laptopul le și citește cu voce. Merge cu cuvinte (salut, mulțumesc, apă, mâncare, da, nu etc.) și cu litere, ca să poți scrie un nume.
 
-## Descărcare și pornire (fără Python)
+**Eu vorbesc sau scriu** – scrii ceva (sau îl spui la microfon) și un avatar 3D îl arată prin semne. Dacă un cuvânt nu există în dicționar, îl arată literă cu literă.
 
-1. Deschide pagina **Releases** a acestui repository și descarcă `TraducatorSemne.zip`.
-2. Dezarhivează fișierul (clic dreapta → *Extrage tot*).
-3. Pornește `TraducatorSemne.exe` din dosarul dezarhivat.
+Câteva lucruri pe care le-am adăugat pe parcurs:
+- camera poate arăta doar mâinile, ca să nu apară fața;
+- dacă nu e sigur ce semn ai făcut, îți propune 2-3 variante și alegi cu un clic;
+- buton de mod silențios, dacă nu vrei să vorbească.
 
-Recomandări: încărcătorul conectat, lumină din față, aproximativ 1 m de cameră. După fiecare
-semn, mâna se coboară o clipă. Recunoașterea vorbirii are nevoie de internet și de microfon.
+Semnele sunt din ASL (limbajul american), pentru că pentru el am găsit date. Vocabularul e mic (23 de cuvinte + alfabetul), dar pentru o conversație simplă ajunge.
 
-## Funcții principale
+## Cum îl pornești
 
-| Funcție | Detalii |
-|---|---|
-| Recunoașterea cuvintelor | 23 de cuvinte, rețea LSTM, decizie la sfârșitul semnului |
-| Recunoașterea literelor | 24 de litere statice (rețea CNN) și J, Z cu mișcare (LSTM) |
-| „Ai vrut să spui?” | când semnul e nesigur, propune 2–3 cuvinte, alese cu un clic |
-| Doar mâinile | imaginea camerei arată doar mâinile, fața și fundalul sunt ascunse |
-| Voce | mesajul e citit cu voce; buton de **mod silențios** în colțul din dreapta-sus |
-| Text → semne | dicționar de 453 de intrări, 247 de semne, nume redate literă cu literă |
-| Avatar | om 3D realist (MakeHuman, randat în Blender) sau avatar 2D desenat |
-| Microfon | vorbirea în limba română devine text, apoi semne (Google, cu internet) |
+Cel mai simplu: de la **Releases** descarci `TraducatorSemne.zip`, îl dezarhivezi și pornești `TraducatorSemne.exe`. Nu trebuie Python.
 
-## Rezultate
+Câteva sfaturi din ce am observat noi:
+- merge mult mai bine cu laptopul la încărcător (pe baterie se încetinește);
+- stai la vreo 1 m de cameră, cu lumină din față;
+- după fiecare semn coboară mâna o secundă, altfel nu știe când s-a terminat semnul;
+- microfonul are nevoie de internet (folosește Google).
 
-| Indicator | Valoare |
-|---|---|
-| Acuratețe litere (CNN) | 93,3% |
-| Acuratețe cuvinte, persoane nevăzute la antrenare (LSTM) | 86,1% |
-| Acuratețe cuvinte, date proprii | 91,7% |
-| Cuvinte false în flux continuu (decizie la sfârșitul semnului) | 18,9% → 3,1% |
-| Timp de prelucrare pe cadru | ≈ 20 ms (cu încărcătorul conectat) |
-
-Detaliile sunt în raport: [`docs/Raport_proiect_de_an_final.pdf`](docs/Raport_proiect_de_an_final.pdf).
-
-## Structura proiectului
+Din cod:
 
 ```
-src/
-  app.py                     aplicația (fereastra cu cele două moduri)
-  camera.py                  citirea camerei pe un fir separat
-  gesture/                   recunoașterea semnelor: MediaPipe, LSTM, CNN, rulare cu NumPy,
-                             înregistrarea datelor proprii, antrenare, vocea (SAPI)
-  speech/                    recunoașterea vorbirii și testul de microfon
-  sign_output/               text -> semne: dicționar, avatar 2D, export și randare 3D în Blender
-  external/                  conversia setului public Google ISLR (Kaggle)
-  evaluation/                simularea în flux continuu și figurile pentru raport
-models/                      modelele antrenate (.npz pentru aplicație, .keras pentru reantrenare)
-data/
-  sequences/, letters/       setul de date propriu (doar puncte cheie, fără imagini)
-  avatar3d/poses/            pozițiile mâinilor pentru avatarul 3D
-  avatar3d/human.blend       personajul 3D (MPFB)
-raport/generator/            programele care generează raportul .docx
-results/                     rezultatele evaluării și figurile
-docs/                        raportul, prezentarea și videoclipul de prezentare
-build_exe.ps1                construirea aplicației .exe
-```
-
-## Rulare din codul sursă
-
-Necesită Windows 10/11, Python 3.12 și o cameră web.
-
-```bash
 python -m venv venv
 venv\Scripts\python.exe -m pip install -r requirements.txt
 venv\Scripts\python.exe src\app.py
 ```
 
-Versiunile importante sunt fixate: numpy 1.26.4, opencv-python 4.10.0.84, mediapipe 0.10.14,
-protobuf 4.25.3, tensorflow 2.16.2 (doar pentru reantrenare), pandas 2.2.3.
+Atenție la versiuni, mediapipe e pretențios: numpy 1.26.4, opencv-python 4.10.0.84, mediapipe 0.10.14, protobuf 4.25.3.
 
-## Ce nu este inclus în repository
+## Cum funcționează (pe scurt)
 
-- **Setul de date Google ISLR** (Kaggle): regulile concursului nu permit redistribuirea. Se descarcă
-  de pe pagina concursului `asl-signs` și se convertește cu `src/external/convert_kaggle.py`.
-- **Imaginile randate ale avatarului 3D** (~10 000 de imagini): sunt incluse în aplicația din Releases
-  și pot fi refăcute cu Blender:
-  ```bash
-  blender --background --python src\sign_output\render_avatar_human.py -- data\avatar3d\human.blend data\avatar3d\poses data\avatar3d\frames
-  ```
-- Mediul Python (`venv`) și fișierele temporare.
+- MediaPipe găsește 21 de puncte pe fiecare mână;
+- literele sunt recunoscute dintr-un singur cadru cu o rețea CNN mică;
+- cuvintele (și J, Z, care au mișcare) cu o rețea LSTM pe ultimele 1,6 secunde;
+- un cuvânt e acceptat abia când mâna se oprește – așa am scăpat de cuvintele care apăreau singure;
+- modelele le-am antrenat cu TensorFlow, dar în aplicație rulează direct cu NumPy, că e mult mai rapid la pornire;
+- avatarul e un personaj din MakeHuman, animat după punctele mâinilor și randat în Blender.
 
-## Reantrenarea modelelor
+Am antrenat pe datele noastre plus setul public Google ISLR de pe Kaggle. Pe persoane pe care modelul nu le-a văzut deloc iese cam 86% la cuvinte și 93% la litere. Mai multe detalii sunt în raport, în `docs/`.
 
-```bash
-venv\Scripts\python.exe src\gesture\record_session.py NUME CUVANT ...
-venv\Scripts\python.exe src\gesture\train_combined.py
-venv\Scripts\python.exe src\gesture\train_letters.py
-```
+## Ce e în repo
 
-## Construirea aplicației .exe
+- `src/` – aplicația și toate scripturile (înregistrare date, antrenare, evaluare, avatar);
+- `models/` – modelele antrenate;
+- `data/` – datele noastre (doar coordonatele mâinilor, fără imagini) și personajul 3D;
+- `docs/` – raportul, prezentarea și videoclipul;
+- `raport/generator/` – scriptul cu care am generat raportul;
+- `results/` – grafice și rezultate.
 
-```bash
-powershell -ExecutionPolicy Bypass -File build_exe.ps1
-```
+Setul de pe Kaggle nu e aici (nu avem voie să-l redistribuim), îl găsiți la concursul `asl-signs`. Nici imaginile avatarului nu sunt, că sunt prea multe – sunt în zip-ul de la Releases sau se pot genera din nou cu Blender (`src/sign_output/render_avatar_human.py`).
 
-Rezultatul: `dist\TraducatorSemne\TraducatorSemne.exe` și `dist\TraducatorSemne.zip`.
-
-## Surse și licențe folosite
-
-- MediaPipe Hands (Google), Apache 2.0.
-- Setul Google – Isolated Sign Language Recognition (Kaggle), doar pentru antrenare.
-- MPFB / MakeHuman (GPL-3.0) și pachetul `makehuman_system_assets` (CC0) pentru personajul 3D.
-- Blender pentru randarea avatarului.
+Ca să faci din nou .exe-ul: `powershell -ExecutionPolicy Bypass -File build_exe.ps1`.
