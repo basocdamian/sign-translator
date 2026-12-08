@@ -1,0 +1,32 @@
+Exemple: 418 in total, 84 pentru test
+Acuratete pe test: 98.81%
+
+Raport pe cuvinte:
+              precision    recall  f1-score   support
+
+         EAT      1.000     1.000     1.000         6
+       HELLO      1.000     1.000     1.000        12
+        HELP      1.000     0.833     0.909         6
+       NIMIC      1.000     1.000     1.000        12
+          NO      1.000     1.000     1.000         6
+      PLEASE      1.000     1.000     1.000         6
+       SORRY      1.000     1.000     1.000         6
+    THANKYOU      1.000     1.000     1.000        12
+       WATER      1.000     1.000     1.000         6
+         YES      0.923     1.000     0.960        12
+
+    accuracy                          0.988        84
+   macro avg      0.992     0.983     0.987        84
+weighted avg      0.989     0.988     0.988        84
+
+Matricea de confuzie (randuri = real, coloane = prezis), ordinea: ['EAT', 'HELLO', 'HELP', 'NIMIC', 'NO', 'PLEASE', 'SORRY', 'THANKYOU', 'WATER', 'YES']
+[[ 6  0  0  0  0  0  0  0  0  0]
+ [ 0 12  0  0  0  0  0  0  0  0]
+ [ 0  0  5  0  0  0  0  0  0  1]
+ [ 0  0  0 12  0  0  0  0  0  0]
+ [ 0  0  0  0  6  0  0  0  0  0]
+ [ 0  0  0  0  0  6  0  0  0  0]
+ [ 0  0  0  0  0  0  6  0  0  0]
+ [ 0  0  0  0  0  0  0 12  0  0]
+ [ 0  0  0  0  0  0  0  0  6  0]
+ [ 0  0  0  0  0  0  0  0  0 12]]

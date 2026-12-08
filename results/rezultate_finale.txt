@@ -1,0 +1,10 @@
+Cuvinte: 26 clase; secvente proprii 478, Kaggle 7910
+LSTM persoane noi (Kaggle): acc 86.06 prec 88.11 rec 86.27 pe 1184
+LSTM date proprii:          acc 91.67 prec 96.31 rec 92.36 pe 96
+CNN litere:                 acc 93.33 prec 94.91 rec 96.18 pe 810
+  litera J (test propriu): 6/6
+  litera Z (test propriu): 6/6
+Timp (camera): MediaPipe 19.25 ms, CNN 0.14 ms, LSTM 0.89 ms, total 20.14 ms
+Flux continuu (vechi): corecte 65.6, gresite 28.1, ratate 6.4, in plus 18.9 (360 semne)
+Flux continuu (nou): corecte 63.9, gresite 18.6, ratate 17.5, in plus 3.1 (360 semne)
+Exemplu decizie: adevarat ['WHERE', 'EAT', 'TOILET'], gasit ['WHERE', 'EAT', 'TOILET']

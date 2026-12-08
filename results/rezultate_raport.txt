@@ -1,0 +1,19 @@
+REZULTATE PENTRU RAPORT
+=======================
+
+Dataset
+  Cuvinte (LSTM): 418 secvente, 10 clase: EAT, HELLO, HELP, NIMIC, NO, PLEASE, SORRY, THANKYOU, WATER, YES
+  Litere  (CNN):  3600 exemple, 24 clase: A B C D E F G H I K L M N O P Q R S T U V W X Y
+
+Indicatori pe setul de test        Acuratete  Precizie  Recall
+  LSTM - cuvinte (84 ex.)             98.81%   99.23%   98.33%
+  CNN  - litere  (720 ex.)            94.03%   95.96%   94.03%
+
+Timp de raspuns (mediana, masurat pe: camera)
+  MediaPipe Hands:      35.14 ms
+  CNN (o litera):        0.43 ms
+  LSTM (un cuvant):      1.76 ms
+  Total per cadru:      36.90 ms  (~27 cadre/s posibile)
+
+Observatie: testul LSTM foloseste exemple din aceeasi sesiune de inregistrare
+(scor optimist); testul CNN foloseste ultimele 20% din fiecare litera.

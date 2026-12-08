@@ -1,0 +1,27 @@
+Exemple de test: 321 (din 1602 in total)
+
+Acuratete:          100.00%
+Precizie (medie):   100.00%
+Recall (medie):     100.00%
+Timp de raspuns:    4.90 ms medie, 5.28 ms maxim
+
+Raport pe gesturi:
+              precision    recall  f1-score   support
+
+         doi      1.000     1.000     1.000        96
+          ok      1.000     1.000     1.000        47
+       palma      1.000     1.000     1.000        47
+        pumn      1.000     1.000     1.000        63
+         unu      1.000     1.000     1.000        68
+
+    accuracy                          1.000       321
+   macro avg      1.000     1.000     1.000       321
+weighted avg      1.000     1.000     1.000       321
+
+Matricea de confuzie (randuri = gestul real, coloane = gestul prezis):
+            prezis:doi  prezis:ok  prezis:palma  prezis:pumn  prezis:unu
+real:doi            96          0             0            0           0
+real:ok              0         47             0            0           0
+real:palma           0          0            47            0           0
+real:pumn            0          0             0           63           0
+real:unu             0          0             0            0          68

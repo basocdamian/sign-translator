@@ -1,0 +1,4 @@
+Recunoaștere în flux continuu: 60 șiruri x 6 semne, persoane nevăzute la antrenare, cameră 10 cadre/s
+
+vechi: 2 predicții la rând, prag 85%         corecte  66.4% | greșite 26.9% | ratate  6.7% | în plus 16.7% | total erori 50.3%
+sfârșit semn (max), prag 85%, mișcare>0.15, oprire 0.25s corecte  61.1% | greșite 20.8% | ratate 18.1% | în plus  1.7% | total erori 40.6%

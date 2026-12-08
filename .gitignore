@@ -1,0 +1,25 @@
+# mediul Python și fișiere temporare
+venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+raport/generator/venv/
+
+# setul Google ISLR (Kaggle): nu se poate redistribui
+data/external/
+
+# imaginile randate ale avatarului (se refac cu Blender; sunt în aplicația din Releases)
+data/avatar3d/frames/
+data/avatar3d/frames_*/
+data/avatar3d/poses_v1/
+data/avatar_cache.pkl
+
+# setări locale ale fiecărui calculator
+data/microfon.txt
+
+# copii vechi
+models/backup_own_only/
+raport/Raport_proiect_de_an.*
+raport/Raport_proiect_de_an_v2.*
